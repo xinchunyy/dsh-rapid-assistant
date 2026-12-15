@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "RAPID Assistant UI",
+    "description": "RAPID Assistant UI: standalone workbench panel (task/plan/deploy/test), experience & skills viewer, and session-header status chip.",
+    "detail": "Open the standalone workbench from the sidebar entry \"RAPID 助手\" to inspect RAPID sessions: task goal, plan, acceptance, subtasks, pending deployments and tests, recent results, virtual/real deploy mode switching, and manual confirmation in real-robot mode. The \"经验与技能\" tab shows the experience skill abb-lessons and full text of all knowledge-base skills. RAPID sessions show a compact status chip in the header next to the preset label; click it to open the workbench. Reads state from the local rapid-agent service (default http://127.0.0.1:8760). Requires the dsh-rapid-assistant preset plugin to be installed and enabled."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "RAPID 智能助手",
+    "description": "把 rapid-agent 的 ABB 机器人 RAPID 编程、部署与联调能力接入 DeepSeek Harness（虚拟控制器自动部署 / 真机人工确认）。",
+    "detail": "安装后新增「RAPID 智能助手」代理预设：提供 rapid_context、rapid_tool、rapid_deploy、rapid_test、rapid_mode 等工具，通过本机 rapid-agent 服务（默认 http://127.0.0.1:8760）操作 ABB IRC5/RobotWare 6.x 控制器。虚拟模式自动续行、自动部署与自动联调；真机模式必须由用户确认后才执行部署/联调。状态栏界面由配套插件 dsh-rapid-assistant-ui 提供。"
+  }
+}

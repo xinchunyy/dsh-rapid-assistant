@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "RAPID Assistant",
+    "description": "Bring rapid-agent's ABB robot RAPID programming, deployment and testing into DeepSeek Harness (auto deploy on virtual controllers, manual confirmation on real robots).",
+    "detail": "Adds the 'RAPID Assistant' agent preset with rapid_context, rapid_tool, rapid_deploy, rapid_test and rapid_mode tools backed by the local rapid-agent service (default http://127.0.0.1:8760). Virtual mode auto-continues, deploys and tests automatically; real-robot mode requires explicit user confirmation. The status-bar UI is provided by the companion plugin dsh-rapid-assistant-ui."
+  }
+}

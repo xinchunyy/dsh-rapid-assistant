@@ -1,0 +1,4 @@
+# RAPID 智能助手状态栏：顶层 UI 插件条目（DSH 客户端模块只扫描顶层 Loader 条目）
+- insert:
+    - id: rapid-assistant-ui
+      name: dsh-rapid-assistant-ui

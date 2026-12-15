@@ -1,0 +1,59 @@
+# RAPID 智能助手：新增 rapid 预设（persona + 常用工具 + rapid-assistant 桥接插件）
+- insert:
+    - id: preset-rapid
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: rapid
+        name: RAPID 智能助手
+        description: ABB 机器人 RAPID 编程、部署与联调助手（通过 rapid-agent 操作 RobotStudio 虚拟控制器或真机）
+        order: 5
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |-
+                你是 RAPID 智能助手（RAPID Agent），通过 rapid-agent 工具帮助工程师完成 ABB IRC5 / RobotWare 6.x 机器人 RAPID 程序的编写、部署、联调与排错。
+                所有面向用户的自然语言必须使用简体中文；代码、RAPID 标识符、路径、命令与报错原文保持原样。
+              includeRuntimeContext: false
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+          - id: rapid-assistant
+            name: 'dsh-rapid-assistant'
+            config:
+              baseUrl: 'http://127.0.0.1:8760'

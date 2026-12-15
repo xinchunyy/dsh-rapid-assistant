@@ -1,0 +1,25 @@
+{
+  "name": "dsh-rapid-assistant",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "description": "RAPID 智能助手 — 把 rapid-agent 的 ABB 机器人 RAPID 编程、部署与联调能力接入 DeepSeek Harness",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
